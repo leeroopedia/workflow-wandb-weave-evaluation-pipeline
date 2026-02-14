@@ -1,0 +1,37 @@
+# Default configuration for the Weave Evaluation Pipeline
+#
+# Customize these values or create additional config files for
+# different evaluation scenarios.
+
+# Weave project settings
+project:
+  name: "weave-evaluation-demo"
+
+# Dataset settings
+dataset:
+  name: "qa-examples"
+  description: "Example QA dataset for evaluation"
+  publish: false
+
+# Model settings
+model:
+  name: "echo"
+  prompt_template: "Answer the following question concisely: {question}"
+  temperature: 0.7
+
+# Evaluation settings
+evaluation:
+  trials: 1
+  # Control parallelism via WEAVE_PARALLELISM env var (default: 10)
+
+# Scorer settings
+scorers:
+  exact_match:
+    enabled: true
+    case_sensitive: false
+    strip_whitespace: true
+  similarity:
+    enabled: true
+    threshold: 0.8
+  keyword:
+    enabled: true
